@@ -1,0 +1,23 @@
+.DS_Store
+.env
+.venv/
+__pycache__/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.pyc
+*.pyo
+*.pyd
+*.egg-info/
+.coverage
+htmlcov/
+dist/
+build/
+
+# Runtime artifacts
+data/runs/*.json
+data/memory/*.json
+
+# Generated local artifacts
+output/
+tmp/

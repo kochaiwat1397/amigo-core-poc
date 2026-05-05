@@ -1,0 +1,35 @@
+{
+  "case_id": "executive-briefing-q3-capex",
+  "title": "Q3 Capital Allocation Review",
+  "kpi_context": {
+    "revenue_growth": "2.1% vs 4.8% plan",
+    "margin_forecast": "14.2% vs 15.0% target",
+    "supplier_concentration": "38% across top two suppliers",
+    "capex_overrun_risk": "High for the accelerated plant modernization bundle"
+  },
+  "policy_context": {
+    "board_threshold_rule": "Projects above the approved concentration threshold require a gated release and monthly control review.",
+    "liquidity_guardrail": "Any capex wave that reduces quarterly free cash buffer below 1.2x requires CFO checkpoint approval.",
+    "autonomy_note": "This use case remains L0-L1 only in the current governed runtime."
+  },
+  "organizational_context": {
+    "executive_owner": "Chief Strategy Officer",
+    "required_reviewers": ["CFO", "Strategy Lead", "Procurement Director"]
+  },
+  "decision_options": [
+    "Approve the full capex release now.",
+    "Approve a phased capex release with milestone gates.",
+    "Pause the capex package pending another quarter of demand data."
+  ],
+  "prior_precedents": [
+    {
+      "case_name": "Battery Materials Debottleneck 2025",
+      "summary": "A phased release preserved liquidity while allowing procurement of long-lead items during uncertain demand conditions."
+    },
+    {
+      "case_name": "Thermal Fleet Reliability Upgrade 2024",
+      "summary": "A full release created cost pressure when utilization fell below forecast and approval gates were not revisited quickly enough."
+    }
+  ]
+}
+
