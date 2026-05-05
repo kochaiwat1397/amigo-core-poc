@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AmIgo Core PoC Demo</title>
+    <link rel="stylesheet" href="{{ url_for('static', path='/app.css') }}" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">AmIgo Core Demo</p>
+          <h1>Governed Executive Briefing, visualized.</h1>
+          <p class="hero-text">
+            This frontend drives the FastAPI PoC directly. It shows how a case request moves through
+            autonomy control, policy checks, skill orchestration, traceability, and decision memory.
+          </p>
+          <div class="hero-metrics">
+            <div class="metric-card">
+              <span class="metric-label">Platform</span>
+              <strong>{{ platform.name }}</strong>
+            </div>
+            <div class="metric-card">
+              <span class="metric-label">Capability</span>
+              <strong>{{ capability.name }}</strong>
+            </div>
+            <div class="metric-card">
+              <span class="metric-label">Registered Skills</span>
+              <strong>{{ skill_count }}</strong>
+            </div>
+          </div>
+        </div>
+        <div class="hero-panel">
+          <div class="panel-header">
+            <span class="status-dot"></span>
+            <span>{{ domain.name }} / {{ agent.name }}</span>
+          </div>
+          <ul class="panel-list">
+            <li>L0-L1 allowed in this demo runtime</li>
+            <li>Mock-first model gateway</li>
+            <li>Trace and memory persisted to local JSON</li>
+          </ul>
+        </div>
+      </header>
+
+      <main class="dashboard">
+        <section class="card form-card">
+          <div class="section-title">
+            <p class="eyebrow">Run A Case</p>
+            <h2>Executive Briefing Input</h2>
+          </div>
+          <form id="briefing-form">
+            <label>
+              Role
+              <select name="role">
+                <option value="cfo">cfo</option>
+                <option value="ceo">ceo</option>
+                <option value="coo">coo</option>
+                <option value="strategy_lead" selected>strategy_lead</option>
+                <option value="bu_head">bu_head</option>
+                <option value="executive_analyst">executive_analyst</option>
+              </select>
+            </label>
+
+            <label>
+              Requested autonomy
+              <select name="requested_autonomy_level">
+                <option value="L0" selected>L0</option>
+                <option value="L1">L1</option>
+                <option value="L2">L2 (expected rejection)</option>
+              </select>
+            </label>
+
+            <label>
+              Case summary
+              <textarea name="case_summary" rows="6">Review whether the Q3 capex package should proceed under current market conditions, given softer demand growth, concentration risk in procurement, and the need to preserve liquidity discipline.</textarea>
+            </label>
+
+            <input type="hidden" name="requested_provider" value="mock" />
+
+            <div class="form-actions">
+              <button type="submit" id="run-button">Run briefing</button>
+              <button type="button" id="reset-button" class="secondary-button">Reset demo text</button>
+            </div>
+          </form>
+          <p class="form-note">The request calls <code>POST /runs/executive-briefing</code> and then hydrates trace and memory panels from the API response.</p>
+        </section>
+
+        <section class="card overview-card">
+          <div class="section-title">
+            <p class="eyebrow">What The Runtime Does</p>
+            <h2>Governance Path</h2>
+          </div>
+          <ol class="flow-list">
+            <li>Validate requested autonomy and block L2+ execution.</li>
+            <li>Check role, provider, and skill eligibility.</li>
+            <li>Run the core skills in fixed sequence against fixture-backed context.</li>
+            <li>Write execution trace, tool lineage, and knowledge access records.</li>
+            <li>Persist decision memory for precedent reuse.</li>
+          </ol>
+          <div class="skill-strip" id="skill-strip"></div>
+        </section>
+
+        <section class="card result-card wide">
+          <div class="section-title">
+            <p class="eyebrow">Live Result</p>
+            <h2>Decision Output</h2>
+          </div>
+          <div id="result-state" class="placeholder">
+            Submit a briefing to see evidence, interpretation, risks, trace metadata, and memory output.
+          </div>
+          <div id="result-content" class="hidden">
+            <div class="result-grid">
+              <div>
+                <h3>Recommended action</h3>
+                <p id="recommended-action"></p>
+              </div>
+              <div>
+                <h3>Why this matters</h3>
+                <p id="why-this-matters"></p>
+              </div>
+            </div>
+            <div class="interpretation-block">
+              <h3>Interpretation</h3>
+              <p id="interpretation"></p>
+            </div>
+            <div class="chips-row">
+              <div>
+                <h3>Assumptions</h3>
+                <ul id="assumptions"></ul>
+              </div>
+              <div>
+                <h3>Risks</h3>
+                <ul id="risks"></ul>
+              </div>
+            </div>
+            <div class="signal-banner" id="escalation-banner"></div>
+          </div>
+        </section>
+
+        <section class="card evidence-card">
+          <div class="section-title">
+            <p class="eyebrow">Evidence</p>
+            <h2>Source Highlights</h2>
+          </div>
+          <div id="evidence-list" class="stack-list placeholder">No evidence loaded yet.</div>
+        </section>
+
+        <section class="card governance-card">
+          <div class="section-title">
+            <p class="eyebrow">Governance</p>
+            <h2>Autonomy And Policy</h2>
+          </div>
+          <div id="autonomy-summary" class="summary-box placeholder">Waiting for a run.</div>
+          <div id="policy-results" class="stack-list"></div>
+        </section>
+
+        <section class="card trace-card">
+          <div class="section-title">
+            <p class="eyebrow">Traceability</p>
+            <h2>Run Metadata</h2>
+          </div>
+          <div class="trace-grid">
+            <div class="summary-box">
+              <span class="trace-label">Run ID</span>
+              <strong id="run-id">-</strong>
+            </div>
+            <div class="summary-box">
+              <span class="trace-label">Status</span>
+              <strong id="run-status">-</strong>
+            </div>
+            <div class="summary-box">
+              <span class="trace-label">Tokens</span>
+              <strong id="run-tokens">-</strong>
+            </div>
+            <div class="summary-box">
+              <span class="trace-label">Latency</span>
+              <strong id="run-latency">-</strong>
+            </div>
+          </div>
+          <div class="trace-grid">
+            <div class="summary-box">
+              <span class="trace-label">Decision memory</span>
+              <strong id="memory-id">-</strong>
+            </div>
+            <div class="summary-box">
+              <span class="trace-label">Trace endpoint</span>
+              <strong id="trace-endpoint">-</strong>
+            </div>
+          </div>
+        </section>
+
+        <section class="card memory-card wide">
+          <div class="section-title">
+            <p class="eyebrow">Institutional Memory</p>
+            <h2>Recent Decision Records</h2>
+          </div>
+          <div id="memory-list" class="stack-list placeholder">Loading memory records...</div>
+        </section>
+      </main>
+    </div>
+
+    <script src="{{ url_for('static', path='/app.js') }}" defer></script>
+  </body>
+</html>

@@ -1,14 +1,19 @@
 from __future__ import annotations
 
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Request
+from fastapi.responses import HTMLResponse
+from fastapi.staticfiles import StaticFiles
+from fastapi.templating import Jinja2Templates
 
 from app.core.bootstrap import build_orchestrator
-from app.core.settings import AGENT_ID, CAPABILITY_ID, DOMAIN_ID, PLATFORM_ID
+from app.core.settings import AGENT_ID, CAPABILITY_ID, DOMAIN_ID, PLATFORM_ID, ROOT_DIR
 from app.models.schemas import Agent, Capability, DecisionMemoryRecord, Domain, ExecutiveBriefingRequest, ExecutiveBriefingResponse, ExecutionTraceView, Platform
 from app.services.decision_memory import DecisionMemoryService
 from app.services.trace import TraceService
 
 app = FastAPI(title="AmIgo Core PoC", version="0.1.0")
+templates = Jinja2Templates(directory=str(ROOT_DIR / "app" / "templates"))
+app.mount("/static", StaticFiles(directory=str(ROOT_DIR / "app" / "static")), name="static")
 
 trace_service = TraceService()
 decision_memory_service = DecisionMemoryService()
@@ -49,6 +54,21 @@ agent = Agent(
     allowed_autonomy_levels=["L0", "L1"],
     status="active",
 )
+
+
+@app.get("/", response_class=HTMLResponse)
+def demo_home(request: Request) -> HTMLResponse:
+    return templates.TemplateResponse(
+        request,
+        "index.html",
+        {
+            "platform": platform,
+            "domain": domain,
+            "capability": capability,
+            "agent": agent,
+            "skill_count": len(orchestrator.skills),
+        },
+    )
 
 
 @app.get("/health")
@@ -96,4 +116,3 @@ def get_decision(decision_id: str) -> DecisionMemoryRecord:
         return decision_memory_service.get(decision_id)
     except FileNotFoundError as exc:
         raise HTTPException(status_code=404, detail=f"Decision record {decision_id} not found.") from exc
-

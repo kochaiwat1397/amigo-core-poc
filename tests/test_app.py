@@ -30,6 +30,13 @@ def test_health_endpoint() -> None:
     assert response.json()["status"] == "ok"
 
 
+def test_demo_homepage_renders() -> None:
+    response = client.get("/")
+    assert response.status_code == 200
+    assert "AmIgo Core Demo" in response.text
+    assert "Governed Executive Briefing, visualized." in response.text
+
+
 def test_skill_catalog() -> None:
     response = client.get("/catalog/skills")
     assert response.status_code == 200
@@ -128,4 +135,3 @@ def test_runs_are_deterministic_in_mock_mode() -> None:
     second_json = second.json()
     comparable_fields = ["interpretation", "assumptions", "risks", "recommended_action", "why_this_matters", "escalation_note"]
     assert {key: first_json[key] for key in comparable_fields} == {key: second_json[key] for key in comparable_fields}
-

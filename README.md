@@ -66,6 +66,7 @@ uvicorn app.main:app --reload
 ```
 
 Open the docs at [http://127.0.0.1:8000/docs](http://127.0.0.1:8000/docs).
+Open the visual demo at [http://127.0.0.1:8000/](http://127.0.0.1:8000/).
 
 ### 3. Call the Executive Briefing workflow
 
@@ -90,6 +91,14 @@ The response separates:
 - autonomy decision
 - policy results
 - trace reference
+
+If you want a guided demo instead of raw API calls, use the browser UI at `/`. It submits the same request, then renders:
+
+- governance outcome
+- evidence cards
+- recommendation and rationale
+- trace metrics
+- recent decision memory entries
 
 ### 4. Inspect traces and memory
 
