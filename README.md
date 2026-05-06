@@ -27,18 +27,24 @@ flowchart LR
 
 ```text
 app/
-  core/         bootstrap and settings
-  models/       typed metamodel and API contracts
-  services/     governance, trace, memory, orchestrator, model gateway
-  skills/       registry and skill implementations
+  core/         shared runtime, contracts, governance, trace, memory, registries
+  use_cases/    manifest-driven domain packages layered on top of the core
+  models/       compatibility export layer for older imports
+  services/     compatibility export layer for older service imports
+  skills/       compatibility export layer for older skill imports
   storage/      JSON persistence helpers
 data/
-  fixtures/     fixture-backed executive briefing scenario
   runs/         generated execution traces
   memory/       generated decision memory records
 tests/
 docs/
 ```
+
+Current modular split:
+
+- `app/core/*` owns the governed runtime and shared contracts
+- `app/use_cases/executive_briefing/*` owns routes, request/response contracts, fixtures, UI, and skill composition for that workflow
+- new use cases should follow the same package pattern and register through a manifest instead of modifying the core directly
 
 ## Step-by-Step Setup
 
@@ -124,11 +130,12 @@ Generated artifacts are stored in:
 1. `POST /runs/executive-briefing` receives the case summary, role, autonomy, and provider.
 2. `AutonomyService` checks whether the requested autonomy level is inside the PoC guardrail.
 3. `PolicyService` validates role, provider, and requested skills.
-4. The orchestrator runs the skill sequence:
+4. The executive briefing manifest registers its skills and routes with the shared runtime.
+5. The shared orchestration engine runs the skill sequence:
    `retrieve_kpi_context -> retrieve_policy_context -> retrieve_prior_precedents -> summarize_evidence -> compare_options -> generate_decision_brief -> write_decision_rationale`
-5. `TraceService` records skill/tool/knowledge access lineage.
-6. `DecisionMemoryService` writes the final decision rationale into memory storage.
-7. The API returns a structured executive recommendation with links back to trace and memory.
+6. `TraceService` records skill/tool/knowledge access lineage.
+7. `DecisionMemoryService` writes the final decision rationale into memory storage.
+8. The API returns a structured executive recommendation with links back to trace and memory.
 
 ## Mock-First Model Design
 
@@ -137,7 +144,7 @@ The PoC defaults to `MockModelGateway`. This keeps the run deterministic and che
 To add a live provider later:
 
 1. implement `OpenAIModelGateway.generate`
-2. add provider selection in `app/core/bootstrap.py`
+2. add provider selection in `app/core/runtime.py`
 3. move prompt templates into a dedicated module
 4. add policy rules for model/provider eligibility by capability
 

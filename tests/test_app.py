@@ -35,6 +35,7 @@ def test_demo_homepage_renders() -> None:
     assert response.status_code == 200
     assert "AmIgo Core Demo" in response.text
     assert "Governed Executive Briefing, visualized." in response.text
+    assert "/static/executive_briefing/app.css" in response.text
 
 
 def test_skill_catalog() -> None:

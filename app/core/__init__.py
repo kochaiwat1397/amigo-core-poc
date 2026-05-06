@@ -1,2 +1,2 @@
-"""Core configuration and bootstrap helpers."""
+"""Core runtime modules for AmIgo."""
 
