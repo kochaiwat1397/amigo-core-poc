@@ -8,10 +8,10 @@ from app.core.decision_memory import DecisionMemoryService
 from app.core.governance.autonomy import AutonomyService
 from app.core.governance.policy import PolicyService
 from app.core.model_gateway import MockModelGateway, ModelGateway
+from app.core.registry.plugins import load_use_case_plugins
 from app.core.registry.use_cases import UseCaseManifest
 from app.core.settings import PLATFORM_ID
 from app.core.trace import TraceService
-from app.use_cases.executive_briefing.manifest import build_manifest as build_executive_briefing_manifest
 
 
 @dataclass
@@ -58,6 +58,6 @@ def build_runtime(provider: str = "mock") -> AppRuntime:
         status="active",
     )
     runtime = AppRuntime(platform=platform, services=services, use_cases={})
-    briefing = build_executive_briefing_manifest(runtime)
-    runtime.use_cases = {briefing.use_case_id: briefing}
+    manifests = [plugin.build_manifest(runtime) for plugin in load_use_case_plugins()]
+    runtime.use_cases = {manifest.use_case_id: manifest for manifest in manifests}
     return runtime

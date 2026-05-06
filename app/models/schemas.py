@@ -7,3 +7,4 @@ executive-briefing specific contracts from
 
 from app.core.contracts import *  # noqa: F401,F403
 from app.use_cases.executive_briefing.contracts import *  # noqa: F401,F403
+from app.use_cases.executive_presentation.contracts import *  # noqa: F401,F403

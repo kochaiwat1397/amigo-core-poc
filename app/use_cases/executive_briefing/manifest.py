@@ -80,6 +80,8 @@ def build_manifest(runtime) -> UseCaseManifest:
     )
 
     manifest = UseCaseManifest(
+        plugin_id="executive_briefing",
+        plugin_version="0.1.0",
         use_case_id="executive_briefing",
         platform=runtime.platform,
         domain=domain,

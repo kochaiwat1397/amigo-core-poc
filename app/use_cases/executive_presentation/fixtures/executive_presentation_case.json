@@ -1,0 +1,49 @@
+{
+  "case_id": "executive-presentation-transformation-review",
+  "title": "Transformation Portfolio Executive Review",
+  "presentation_objective": "Prepare a board-ready management deck that explains where transformation value is real, where execution risk is concentrating, and what leadership should do next.",
+  "kpi_context": {
+    "portfolio_programs": "12 active programs",
+    "on_track_programs": "5 on track",
+    "delayed_programs": "3 materially delayed",
+    "value_realization": "$46M run-rate captured vs $60M annualized target",
+    "cost_at_risk": "$18M linked to two platform-heavy bets",
+    "decision_window": "Next quarter funding reset"
+  },
+  "policy_context": {
+    "board_threshold_rule": "Any portfolio reprioritization above the approved funding envelope requires CFO and ExCom sign-off before external communication.",
+    "confidentiality_rule": "Transformation portfolio decks remain internal and should avoid unapproved third-party identity assets.",
+    "autonomy_note": "This use case remains L0-L1 only in the current governed runtime."
+  },
+  "organizational_context": {
+    "executive_owner": "Chief Strategy Officer",
+    "required_reviewers": ["CEO Office", "CFO", "Transformation PMO Lead"],
+    "audience_default": ["CEO", "CFO", "BU Heads"]
+  },
+  "prior_precedents": [
+    {
+      "case_name": "Digital Trading Reset 2025",
+      "summary": "Leadership narrowed scope to the value pools already showing adoption and deferred architecture-heavy expansion until governance improved."
+    },
+    {
+      "case_name": "Shared Services Wave Review 2024",
+      "summary": "A compact claim-first board pack improved approval speed because evidence, ask, and risk ownership were separated clearly."
+    }
+  ],
+  "proof_objects": [
+    "portfolio scorecard",
+    "value-realization bridge",
+    "execution heatmap",
+    "decision-rights matrix",
+    "governance flow",
+    "90-day action table"
+  ],
+  "assumptions": [
+    "Value-realization figures remain directionally valid through the next funding checkpoint.",
+    "No additional portfolio initiatives are added before the review cycle closes."
+  ],
+  "risk_signals": [
+    "Two platform-heavy bets are consuming disproportionate leadership attention without matched value proof.",
+    "Narrative quality is inconsistent across workstreams, which weakens executive confidence even where evidence is strong."
+  ]
+}

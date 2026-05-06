@@ -28,6 +28,7 @@ def test_health_endpoint() -> None:
     response = client.get("/health")
     assert response.status_code == 200
     assert response.json()["status"] == "ok"
+    assert response.json()["use_case_count"] >= 1
 
 
 def test_demo_homepage_renders() -> None:
@@ -45,6 +46,14 @@ def test_skill_catalog() -> None:
     skill_ids = [skill["skill_id"] for skill in payload["skills"]]
     assert "retrieve_kpi_context" in skill_ids
     assert "write_decision_rationale" in skill_ids
+
+
+def test_use_case_catalog_exposes_plugin_metadata() -> None:
+    response = client.get("/catalog/use-cases")
+    assert response.status_code == 200
+    payload = response.json()
+    assert payload["use_cases"]
+    assert {"plugin_id", "plugin_version", "use_case_id"} <= set(payload["use_cases"][0].keys())
 
 
 def test_executive_briefing_succeeds_for_l0_and_persists_trace_and_memory() -> None:

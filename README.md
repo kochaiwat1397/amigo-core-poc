@@ -45,12 +45,26 @@ Current modular split:
 
 - `app/core/*` owns the governed runtime and shared contracts
 - `app/use_cases/executive_briefing/*` owns routes, request/response contracts, fixtures, UI, and skill composition for that workflow
+- `app/use_cases/<name>/__init__.py` now exports `register()` so each use case can behave like a plugin package
+- `app/core/registry/plugins.py` loads use cases from local module registration now and Python entry points later
 - `skills/<skill-name>/` owns each atomic skill with:
   - `SKILL.md`
   - `scripts/handler.py`
   - `references/`
   - `assets/`
 - new use cases should follow the same package pattern and register through a manifest instead of modifying the core directly
+
+## Core And Use-Case Repo Split Path
+
+The runtime is now structured so `amigo-core` can be separated from use-case repos later without changing the execution model:
+
+- core owns the plugin contract, governance, trace, memory, orchestration, and model routing
+- each use case exposes `register()` and returns plugin metadata plus a manifest builder
+- the loader supports:
+  - local module registration through `LOCAL_USE_CASE_PLUGIN_MODULES`
+  - package discovery through Python entry points in the `amigo.use_case_plugins` group
+
+That means a future external use-case repo can be installed into the core environment and discovered the same way as local use cases.
 
 ## Step-by-Step Setup
 

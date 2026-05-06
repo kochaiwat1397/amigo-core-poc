@@ -19,3 +19,10 @@ ALLOWED_ROLES = {
 
 POC_ALLOWED_AUTONOMY_LEVELS = {"L0", "L1"}
 POC_ALLOWED_PROVIDERS = {"mock", "openai"}
+
+LOCAL_USE_CASE_PLUGIN_MODULES = [
+    "app.use_cases.executive_briefing",
+    "app.use_cases.executive_presentation",
+]
+
+USE_CASE_PLUGIN_ENTRYPOINT_GROUP = "amigo.use_case_plugins"

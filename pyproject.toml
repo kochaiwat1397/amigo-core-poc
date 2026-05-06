@@ -26,3 +26,7 @@ include = ["app*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+
+[project.entry-points."amigo.use_case_plugins"]
+executive_briefing = "app.use_cases.executive_briefing:register"
+executive_presentation = "app.use_cases.executive_presentation:register"

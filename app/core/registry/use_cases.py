@@ -11,6 +11,8 @@ from app.core.registry.skills import SkillDefinition
 
 @dataclass
 class UseCaseManifest:
+    plugin_id: str
+    plugin_version: str
     use_case_id: str
     platform: Platform
     domain: Domain
