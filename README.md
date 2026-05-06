@@ -33,6 +33,7 @@ app/
   services/     compatibility export layer for older service imports
   skills/       compatibility export layer for older skill imports
   storage/      JSON persistence helpers
+skills/         repository-level atomic skill catalog
 data/
   runs/         generated execution traces
   memory/       generated decision memory records
@@ -44,6 +45,11 @@ Current modular split:
 
 - `app/core/*` owns the governed runtime and shared contracts
 - `app/use_cases/executive_briefing/*` owns routes, request/response contracts, fixtures, UI, and skill composition for that workflow
+- `skills/<skill-name>/` owns each atomic skill with:
+  - `SKILL.md`
+  - `scripts/handler.py`
+  - `references/`
+  - `assets/`
 - new use cases should follow the same package pattern and register through a manifest instead of modifying the core directly
 
 ## Step-by-Step Setup
